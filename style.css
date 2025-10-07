@@ -1,0 +1,315 @@
+:root {
+  /* Light theme colors */
+  --primary: #00897b;
+  --primary-light: #4db6ac;
+  --primary-dark: #00695c;
+  --accent: #ff9800;
+  --background: #f4f6f8;
+  --surface: #ffffff;
+  --text-dark: #1b1b1b;
+  --text-light: #fafafa;
+  --success: #28a745;
+  --danger: #dc3545;
+}
+
+/* Global reset */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background-color: var(--background);
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ---------- HEADER ---------- */
+header {
+  width: 100%;
+  background-color: var(--primary);
+  border-bottom: 4px solid var(--primary-dark);
+  color: #fff;
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.brand small {
+  display: block;
+  opacity: 0.9;
+  font-size: 0.9rem;
+  margin-top: 3px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ---------- NAVIGATION ---------- */
+.nav-row {
+  max-width: 1200px;
+  margin: 1.25rem auto 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-left { justify-self: start; }
+.nav-center { justify-self: center; text-align: center; }
+.nav-right { justify-self: end; }
+
+#monthYear {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  background-color: var(--surface);
+  padding: 0.3rem 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Buttons */
+.btn-outline-primary {
+  background: var(--surface);
+  border: 1px solid var(--primary);
+  color: var(--primary-dark);
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  font-weight: 600;
+}
+.btn-outline-primary:hover {
+  background-color: var(--primary);
+  color: #fff;
+}
+
+.btn-warning {
+  background-color: var(--accent);
+  color: #000;
+  border: none;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+}
+.btn-warning:hover {
+  background-color: #ffb733;
+}
+
+/* ---------- CALENDAR CONTAINER ---------- */
+.calendar {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  overflow-x: hidden; /* no side-scroll */
+}
+
+/* ---------- CALENDAR GRID ---------- */
+.calender-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-width: 1200px; /* same as header */
+  margin: 1rem auto 2rem;
+  box-sizing: border-box;
+}
+
+/* Optional: ensure each cell expands gracefully */
+.calender-grid > div {
+  min-width: 0; /* prevents overflow when text is long */
+}
+
+
+
+.day-name {
+  background: var(--primary);
+  color: #fff;
+  padding: 8px;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.day {
+  background: var(--surface);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  min-height: 90px;
+  padding: 8px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.day:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+.day.today {
+  background: #e0f7fa;
+  border: 2px solid var(--primary);
+}
+
+.event {
+  display: block;
+  background: var(--accent);
+  color: #fff;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-top: 6px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- MODAL ---------- */
+.modal-content {
+  background-color: var(--surface);
+  color: var(--text-dark);
+  border-radius: 10px;
+}
+
+.modal-header {
+  background-color: var(--primary);
+  color: #fff;
+  border-bottom: none;
+}
+
+.modal-header .btn-close {
+  filter: invert(1) brightness(200%);
+}
+
+/* ---------- DARK MODE ---------- */
+body.dark-mode {
+  --primary: #082e2a;
+  --primary-light: #0b6a5f;
+  --primary-dark: #01241a;
+  --accent: #ffa726;
+  --background: #121212;
+  --surface: #1e1e1e;
+  --text-dark: #eaeaea;
+}
+
+body.dark-mode header { border-bottom-color: var(--accent); }
+
+body.dark-mode .btn-outline-primary {
+  background: var(--accent);
+  color: #000;
+  border: 1px solid var(--accent);
+}
+body.dark-mode .btn-outline-primary:hover {
+  background-color: #ffc65a;
+}
+
+body.dark-mode #monthYear {
+  background-color: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 0 8px rgba(255, 152, 0, 0.3);
+}
+
+body.dark-mode .day-name {
+  background: var(--primary-light);
+  color: #fff;
+}
+
+body.dark-mode .day {
+  background: var(--surface);
+  border-color: #2b2b2b;
+  color: var(--text-dark);
+}
+
+body.dark-mode .event {
+  background-color: var(--accent);
+  color: #000;
+  font-weight: 600;
+}
+
+body.dark-mode .modal-content {
+  background-color: var(--surface);
+  color: var(--text-dark);
+  border: 1px solid #333;
+}
+
+body.dark-mode .modal-header {
+  background-color: var(--primary-dark);
+  color: var(--accent);
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background-color: #2b2b2b;
+  color: #eaeaea;
+  border: 1px solid #444;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #b5b5b5;
+}
+
+body.dark-mode .btn-success {
+  background-color: var(--success);
+  border-color: var(--success);
+}
+
+body.dark-mode .btn-success:hover {
+  background-color: #34d058;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  .calender-grid { gap: 10px; padding: 0 10px; }
+  .nav-row { padding-left: 8px; padding-right: 8px; }
+}
+@media (max-width: 600px) {
+  .calender-grid { grid-template-columns: repeat(2, 1fr); }
+  .day { min-height: 70px; }
+  .nav-row { grid-template-columns: 1fr; gap: 0.5rem; margin-top: 0.75rem; }
+  #monthYear { font-size: 1.2rem; }
+}
+
+
+/* ----- FIX HEADER OVER-EXTENSION / HORIZONTAL SCROLL ----- */
+html, body {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+header {
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.header-inner {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.calendar,
+.calender-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+}
