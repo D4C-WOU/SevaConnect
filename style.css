@@ -313,3 +313,78 @@ header {
   max-width: 1200px;
   margin: 0 auto;
 }
+
+.auth-container {
+  width: 100%;
+  max-width: 380px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+}
+
+.auth-box h2 {
+  font-weight: 600;
+  color: #111;
+}
+
+.form-control {
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 15px;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #007bff, #0056d2);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(90deg, #0056d2, #0041a8);
+  transform: translateY(-1px);
+}
+
+.alert {
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* ---------- CENTER AUTH FORMS (Login / Signup) ---------- */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Full screen */
+  background: var(--background);
+  padding: 1rem;
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 400px;
+  background: var(--surface);
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  padding: 2rem;
+  text-align: center;
+}
+
+.auth-container h2 {
+  margin-bottom: 1.5rem;
+  color: var(--primary-dark);
+}
+
+body.dark-mode .auth-container {
+  background: #1e1e1e;
+  color: var(--text-dark);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .auth-container h2 {
+  color: var(--accent);
+}
+

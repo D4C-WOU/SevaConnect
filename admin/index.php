@@ -1,5 +1,14 @@
+<?php
+session_start();
+if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+  header("Location: ../login.php");
+  exit;
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,6 +20,7 @@
 
   <link rel="stylesheet" href="../style.css" />
 </head>
+
 <body>
   <header>
     <div style="display:flex; justify-content:space-between; align-items:center;">
@@ -20,24 +30,26 @@
       </div>
       <div style="display:flex; align-items:center; gap:12px;">
         <div id="clock"></div>
+        <a href="../logout.php" class="btn btn-danger btn-sm">Logout</a>
         <button id="themeToggle" class="btn btn-outline-light btn-sm">🌙 Dark</button>
       </div>
+
     </div>
   </header>
 
-<main class="container my-4">
-  <div class="calendar-wrapper text-center">
-    <div class="calendar-header d-flex justify-content-center align-items-center gap-3 mb-3 flex-wrap">
-      <button class="btn btn-warning" onclick="changeMonth(-1)">← Previous</button>
-      <h2 id="monthYear" class="m-0"></h2>
-      <button class="btn btn-warning" onclick="changeMonth(1)">Next →</button>
-    </div>
+  <main class="container my-4">
+    <div class="calendar-wrapper text-center">
+      <div class="calendar-header d-flex justify-content-center align-items-center gap-3 mb-3 flex-wrap">
+        <button class="btn btn-warning" onclick="changeMonth(-1)">← Previous</button>
+        <h2 id="monthYear" class="m-0"></h2>
+        <button class="btn btn-warning" onclick="changeMonth(1)">Next →</button>
+      </div>
 
-    <div class="calendar">
-      <div class="calender-grid" id="calender"></div>
+      <div class="calendar">
+        <div class="calender-grid" id="calender"></div>
+      </div>
     </div>
-  </div>
-</main>
+  </main>
 
 
   <!-- Manage Event modal -->
@@ -131,6 +143,7 @@
       localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
       updateThemeButton();
     });
+
     function updateThemeButton() {
       if (document.body.classList.contains('dark-mode')) {
         themeToggle.textContent = '☀️ Light';
@@ -143,9 +156,12 @@
       }
     }
 
-    function updateClock() { document.getElementById('clock').textContent = new Date().toLocaleTimeString(); }
+    function updateClock() {
+      document.getElementById('clock').textContent = new Date().toLocaleTimeString();
+    }
     setInterval(updateClock, 1000);
     updateClock();
   </script>
 </body>
+
 </html>

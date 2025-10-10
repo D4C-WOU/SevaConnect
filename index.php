@@ -1,3 +1,12 @@
+<?php
+session_start();
+if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'user') {
+  header("Location: login.php");
+  exit;
+}
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -19,16 +28,21 @@
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <div>
         <h1>SevaConnect</h1>
+
         <small>Connecting Communities Through Service</small>
       </div>
       <div style="display:flex; align-items:center; gap:12px;">
         <div id="clock"></div>
+        <div>
+          <span>Welcome, <?= htmlspecialchars($_SESSION['name']); ?></span>
+          <a href="logout.php" class="btn btn-danger btn-sm">Logout</a>
+        </div>
         <button id="themeToggle" class="btn btn-outline-light btn-sm">🌙 Dark</button>
       </div>
     </div>
   </header>
 
-  
+
   <main class="container my-4">
     <div class="calendar-wrapper text-center">
       <div class="calendar-header d-flex justify-content-center align-items-center gap-3 mb-3 flex-wrap">
